@@ -5,7 +5,10 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL;
 export const invimaService = {
   async getCompanies(): Promise<any> {
     const token = localStorage.getItem('token');
-    const response = await fetch(`${API_URL}/invima-companies/`, {
+    // Sin limit explicito el backend devuelve 10 (su valor por defecto) y el
+    // desplegable de "Empresa INVIMA" se queda con las 10 mas recientes: las
+    // demas no se pueden elegir al crear un tramite. 100 es el tope del backend.
+    const response = await fetch(`${API_URL}/invima-companies/?limit=100`, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
@@ -58,7 +61,10 @@ export const invimaService = {
 
   async getProfiles(): Promise<any> {
     const token = localStorage.getItem('token');
-    const response = await fetch(`${API_URL}/invima-profiles/`, {
+    // Mismo caso: crear-solicitud filtra esta lista para encontrar el perfil
+    // COMERCIAL de la empresa. Con solo 10 perfiles el filtro no lo encuentra
+    // y la pantalla falla sin decir por que.
+    const response = await fetch(`${API_URL}/invima-profiles/?limit=100`, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
